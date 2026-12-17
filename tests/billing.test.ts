@@ -18,3 +18,16 @@ test("verifies valid webhook signature", () => {
   const sig = computeWebhookSignature(body, "secret");
   assert.equal(verifyWebhookSignature(body, sig, "secret"), true);
 });
+
+test("FLAT500 promo discount does not exceed small order subtotal", () => {
+  const result = calculateInvoiceTotal({
+    items: [{ sku: "basic", unitPriceCents: 300, quantity: 1 }],
+    region: "US_CA",
+    promoCode: "FLAT500"
+  });
+  // Discount should be capped at subtotal (300), not flat 500
+  assert.equal(result.subtotalCents, 300);
+  assert.equal(result.discountCents, 300);
+  assert.equal(result.taxCents, 0);
+  assert.equal(result.totalCents, 0);
+});
