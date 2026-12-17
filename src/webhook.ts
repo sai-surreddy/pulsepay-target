@@ -11,7 +11,7 @@ export function computeWebhookSignature(payload: string, secret: string): string
 }
 
 export function verifyWebhookSignature(payload: string, signatureHex: string, secret: string): boolean {
-  if (!signatureHex || !/^([a-f0-9]+)+$/i.test(signatureHex)) {
+  if (!signatureHex || !/^[a-f0-9]+$/i.test(signatureHex)) {
     return false;
   }
   const expected = Buffer.from(computeWebhookSignature(payload, secret), "hex");

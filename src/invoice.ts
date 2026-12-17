@@ -42,7 +42,7 @@ export function applyPromoDiscount(subtotalCents: number, promoCode?: string): n
     return roundCents((subtotalCents * 10) / 100);
   }
   if (code === "FLAT500") {
-    return 500;
+    return Math.min(subtotalCents, 500);
   }
   if (code === "WELCOME20") {
     return roundCents((subtotalCents * 20) / 100);
