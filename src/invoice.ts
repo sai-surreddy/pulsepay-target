@@ -26,7 +26,7 @@ const REGION_TAX_BPS: Record<string, number> = {
 };
 
 export function roundCents(value: number): number {
-  return Math.floor(value);
+  return Math.round(value);
 }
 
 export function getTaxBasisPoints(region: string): number {
